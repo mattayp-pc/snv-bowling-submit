@@ -1933,8 +1933,10 @@ function updatePointsWonAndLost() {
           var teamOrder = [];
           response.links.forEach(function (linkData) {
             var team = linkData.teamName;
+            // Boys blocks start in column A, girls blocks in column T (same row)
+            var col  = linkData.gender === 'Girls' ? 'T' : 'A';
             var url  = 'https://docs.google.com/spreadsheets/d/' + linkData.sheetId +
-                       '/edit#gid=' + linkData.gid + '&range=A' + (linkData.row - 1);
+                       '/edit#gid=' + linkData.gid + '&range=' + col + (linkData.row - 1);
             if (!columns[team]) { columns[team] = []; teamOrder.push(team); }
             columns[team].push({ gender: linkData.gender || 'Match', url: url });
           });
