@@ -2,309 +2,629 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SNV HS Bowling: Match Submission</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap" rel="stylesheet">
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap');
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <base target="_top">
     <style>
-      *{
-        box-sizing: border-box;
+      /* ===== Theme ===== */
+      :root {
+        /* ---- palette (change these to re-theme the whole page) ---- */
+        --bg-top: #102e4a;           /* page gradient: top */
+        --bg-mid: #0a1d30;           /*                middle */
+        --bg-bottom: #050a12;        /*                bottom */
+        --glow: rgba(92, 184, 255, 0.12);   /* soft light behind the title */
+        --text: #e8f0f8;
+        --text-dim: #9fb3c8;
+        --text-strong: #ffffff;      /* totals, points, modal titles */
+        --title: #ffffff;            /* page title */
+        --boys: #5cb8ff;             /* boys card accent (borders, tints) */
+        --boys-ink: #5cb8ff;         /* boys label text */
+        --girls: #ff8fb1;
+        --girls-ink: #ff8fb1;
+        --primary: #2a7fcf;          /* Submit / OK buttons */
+        --on-primary: #ffffff;
+        --bar-bg: rgba(12, 33, 54, 0.94);   /* sticky title + Away/Home bars */
+        --field-bg: #0a1d30;         /* division picker */
+        --menu-bg: #0a1d30;          /* open dropdown lists */
+        --modal-bg: linear-gradient(180deg, #16395a, #0a1d30);
+        --shade: #000000;            /* darkening for header/total rows */
+        --scheme: dark;              /* native date picker / dropdown style */
+
+        /* ---- derived (normally leave alone) ---- */
+        --surface: color-mix(in srgb, var(--text) 4.5%, transparent);
+        --line: color-mix(in srgb, var(--text) 10%, transparent);
+        --boys-soft: color-mix(in srgb, var(--boys) 15%, transparent);
+        --girls-soft: color-mix(in srgb, var(--girls) 15%, transparent);
+
+        --font-display: "Story Script", cursive;
+        --font-select: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --page-w: min(1110px, calc(100vw - 24px));
+        --card-pad: 18px;
+        --title-h: 60px;             /* height of the sticky "Boys Match" bar */
+        --row-h: 34px;
       }
-      h2 {
-        margin: 0px;
-      }
-      h1 {
-        margin: 10px;
-      }
+
+      * { box-sizing: border-box; }
+
       body {
-        min-width: 1200px;
-        font-family: "Oswald",monospace;
+        min-height: 100vh;
+        margin: 0;
+        padding: 28px 0 60px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        background-color: #d9d9d9;
-        margin: 0;
-        text-align: center; /* Aligns text inside elements */
-      }
-      #divisionSelect{
         text-align: center;
-        width: 200px;
-        border: 2px solid black;
-        border-radius: 8px;
-        margin-bottom: 20px;
+        font-family: var(--font-ui);
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 50% -10%, var(--glow), transparent 60%),
+          linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+        background-attachment: fixed;
+        -webkit-text-size-adjust: 100%;
       }
+
+      h1, h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+      }
+      h1 {
+        margin: 0 12px 22px;
+        font-size: 46px;
+        line-height: 1.15;
+        color: var(--title);
+        text-shadow: 0 2px 18px var(--glow);
+      }
+      h2 { margin: 0; }
+
+      /* ===== Top bar ===== */
       #header-buttons-div {
-        width: 1100px;
+        width: var(--page-w);
         display: flex;
-        flex-direction: row;
         justify-content: space-between;
-        font-family: "Oswald",monospace;
         align-items: center;
+        gap: 16px;
+        padding: 14px 18px;
+        margin-bottom: 26px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
       }
-      select {
-        width: 250px;
-        padding: 4px;
-        margin: 0px;
-        font-weight: bold;
-        font-size: 16px;
+
+      #divisionSelect {
+        width: 240px;
+        height: 46px;
+        padding: 0 14px;
         text-align: center;
-      }
-      .button-30 {
-        align-items: center;
-        appearance: none;
-        background-color: #FCFCFD;
-        border-radius: 4px;
-        border-width: 0;
-        box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px,rgba(45, 35, 66, 0.3) 0 7px 13px -3px,#D6D6E7 0 -3px 0 inset;
-        box-sizing: border-box;
-        color: #36395A;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--text);
+        background-color: var(--field-bg);
+        border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+        border-radius: 10px;
         cursor: pointer;
+        color-scheme: var(--scheme);
+      }
+      #divisionSelect:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+      /* ===== Buttons ===== */
+      .button-30 {
         display: inline-flex;
-        font-family: "Oswald",monospace;
-        font-weight: bold;
-        height: 48px;
-        width: 160px;
+        align-items: center;
         justify-content: center;
-        line-height: 1;
-        list-style: none;
-        overflow: hidden;
-        padding-left: 20px;
-        padding-right: 20px;
-        position: relative;
-        text-align: left;
-        text-decoration: none;
-        transition: box-shadow .15s,transform .15s;
+        height: 46px;
+        width: 170px;
+        padding: 0 20px;
+        border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--text) 6%, transparent);
+        color: var(--text);
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 400;
+        white-space: nowrap;
+        cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
         touch-action: manipulation;
-        white-space: nowrap;
-        will-change: box-shadow,transform;
-        font-size: 24px;
-      }
-      .button-30:focus {
-        box-shadow: #D6D6E7 0 0 0 1.5px inset, rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+        transition: background .15s, border-color .15s, transform .15s, box-shadow .15s;
       }
       .button-30:hover {
-        box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-        transform: translateY(-2px);
+        background: color-mix(in srgb, var(--text) 12%, transparent);
+        border-color: color-mix(in srgb, var(--text) 35%, transparent);
+        transform: translateY(-1px);
       }
-      .button-30:active {
-        box-shadow: #D6D6E7 0 3px 7px inset;
-        transform: translateY(2px);
+      .button-30:active { transform: translateY(1px); }
+      .button-30:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+      /* Submit = primary action */
+      /* Submit Match + popup OK/Close/Submit Anyway = filled blue primary buttons */
+      #header-buttons-div .button-30:last-child,
+      #messagePrimaryBtn {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 82%, white), var(--primary));
+        border-color: transparent;
+        color: var(--on-primary);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
       }
-      .submit-anyway-button, .go-back-and-fix-button {
-        height: 36px;
-        width: 100px;
-        font-size: 16px;
-        padding-left: 5px;
-        padding-right: 5px;
-        text-align: center;
-      }
-      body {
-          font-family: 'Oswald', sans-serif;
+      #header-buttons-div .button-30:last-child:hover,
+      #messagePrimaryBtn:hover {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 70%, white), color-mix(in srgb, var(--primary) 90%, white));
+        box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 45%, transparent);
       }
 
+      .submit-anyway-button, .go-back-and-fix-button {
+        height: 40px;
+        width: auto;
+        min-width: 110px;
+        font-size: 20px;
+        padding: 0 16px;
+      }
+
+      /* ===== Match cards ===== */
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      .match-card {
+        width: var(--page-w);
+        padding: 0 var(--card-pad) 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        /* no overflow:hidden here, or the sticky title stops working */
+      }
+      .boys-card  { --accent: var(--boys);  --accent-soft: var(--boys-soft);  --accent-ink: var(--boys-ink); }
+      .girls-card { --accent: var(--girls); --accent-soft: var(--girls-soft); --accent-ink: var(--girls-ink); }
+
+      /* Sticky "Boys Match" / "Girls Match" bar: stays at the top while
+         scrolling through its own card, then scrolls away with it. */
+      .match-card h2 {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        height: var(--title-h);
+        line-height: var(--title-h);
+        margin: 0 calc(-1 * var(--card-pad)) 12px;
+        text-align: center;
+        font-size: 34px;
+        color: var(--accent-ink);
+        background: var(--bar-bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        border-radius: 15px 15px 0 0;
+      }
+
+      /* ===== Match info (location / date / teams) ===== */
+      .match-info {
+        display: grid;
+        grid-template-columns: 36fr 64fr 36fr 64fr;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .info-label,
+      .info-field {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+      .match-info > :nth-last-child(-n+4) { border-bottom: none; }
+      .info-label {
+        justify-content: flex-end;
+        padding-right: 10px;
+        background-color: var(--accent-soft);
+        font-family: var(--font-display);
+        font-size: 21px;
+        color: var(--accent-ink);
+      }
+      .info-field {
+        background-color: var(--surface);
+        text-align: left;
+        border-right: 1px solid var(--line);
+      }
+      .match-info > :nth-child(4n) { border-right: none; }
+      .info-field:focus-within {
+        background-color: var(--accent-soft);
+        box-shadow: inset 0 0 0 2px var(--accent);
+      }
+      .info-text { padding-left: 10px; }
+
+      /* ===== Away / Home blocks ===== */
+      .teams {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      /* Sticky "Away · Clark" label, sits just under the sticky title */
+      .team-label {
+        position: sticky;
+        top: var(--title-h);
+        z-index: 5;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        padding: 6px 10px;
+        margin-bottom: 8px;
+        background: var(--bar-bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .team-side {
+        font-family: var(--font-display);
+        font-size: 22px;
+        color: var(--accent-ink);
+      }
+      .team-name {
+        font-family: var(--font-select);
+        font-weight: 300;
+        font-size: 17px;
+        color: var(--text);
+      }
+      .team-name:empty::before { content: "Select a team"; color: var(--text-dim); }
+
+      /* ===== Score tables ===== */
       table.bowling-scores {
-          border-collapse: collapse;
-          width: 1110px;
-          font-size: 20px;
-          margin-bottom: 20px; /* Space between tables */
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+        width: 100%;
+        font-size: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
       }
 
       .bowling-scores td {
-          border: 1px solid black;
-          height: 30px;
-          text-align: center;
-          font-weight: bold;
+        height: var(--row-h);
+        text-align: center;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        color: var(--text);
       }
+      .bowling-scores tr > td:last-child { border-right: none; }
+      .bowling-scores tr:last-child > td { border-bottom: none; }
 
-      .boys-team .header-cell {
-          background-color: #BED7ED;
-      }
+      .bowling-scores td:first-child { width: 36%; }
+      .bowling-scores td:not(:first-child) { width: 16%; }
 
+      /* Header / computed cells */
+      .boys-team .header-cell,
       .girls-team .header-cell-girls {
-          background-color: #f8cbad;
+        background-color: var(--accent-soft);
+        color: var(--text);
       }
+
+      /* Label cells use the display font */
+      .col-head-row td,
+      .totals-row td:first-child,
+      .points-row td:first-child,
+      .result-row td:nth-child(2),
+      .result-row td:nth-child(4) {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: 21px;
+        color: var(--accent-ink);
+      }
+      .totals-row td:first-child,
+      .points-row td:first-child { text-align: right; padding-right: 10px; }
+
+      .col-head-row td {
+        background-color: color-mix(in srgb, var(--shade) 25%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+      }
+
+      /* Player total column */
+      .bowling-scores td[id$="Total"] { color: var(--text-strong); }
+
+      /* Summary rows */
+      .totals-row td {
+        background-color: color-mix(in srgb, var(--shade) 28%, transparent) !important;
+        border-top: 2px solid color-mix(in srgb, var(--text) 16%, transparent);
+        font-size: 19px;
+      }
+      .points-row td { background-color: color-mix(in srgb, var(--shade) 18%, transparent) !important; }
+      .result-row td { background-color: var(--accent-soft) !important; }
+      .result-row td[id$="PointsWon"],
+      .result-row td[id$="PointsLost"] {
+        font-size: 22px;
+        color: var(--text-strong);
+      }
+
+      /* All computed numbers match the score inputs: Fira Sans 500 */
+      .bowling-scores td[id$="Total"],
+      .bowling-scores td[id$="Totals"],
+      .bowling-scores td[id$="PointsWon"],
+      .bowling-scores td[id$="PointsLost"] {
+        font-family: var(--font-select);
+        font-weight: 500;
+      }
+
+      .bowling-scores td.spacer-cell { background: transparent !important; }
 
       .data-cell {
-          background-color: #ffffff;
-          text-align: left;
-          padding: 0px;
+        background-color: var(--surface);
+        text-align: left;
+        padding: 0;
+        transition: background-color .12s;
       }
+      .data-cell:focus-within {
+        background-color: var(--accent-soft);
+        box-shadow: inset 0 0 0 2px var(--accent);
+      }
+      /* zebra striping on player rows */
+      .bowling-scores tr:nth-child(even) > td.data-cell { background-color: color-mix(in srgb, var(--text) 2.5%, transparent); }
+      .bowling-scores tr:nth-child(even) > td.data-cell:focus-within { background-color: var(--accent-soft); }
 
-      .bowling-scores td:nth-child(5n+1) {
-          width: 215px;
-      }
+      #sheetLinks { font-size: 24px; }
 
-      .bowling-scores td:not(:nth-child(5n+1)) {
-          width: 85px;
-      }
-      #sheetLinks{
-        font-size: 24px;
-      }
+      /* ===== Inputs ===== */
       .scoreInput {
-        text-align: center;
-        font-family: 'Oswald', sans-serif;
-        font-size: 20px;
-        font-weight: bold;
         width: 100%;
         height: 100%;
-        padding: 0px;
+        padding: 0;
         border: none;
-      }
-      
-      select, #datePicker {
-        height: 100%; /* Match the table cell height */
-        width: 100%;
-        font-family: 'Oswald', sans-serif;
-        font-size: 20px;
-        font-weight: bold;
-        color: #000000; /* Text color */
-        background-color: #ffffff; /* Same as the data-cell background */
-        border: 0px solid black; /* Same as the table cell border */
-        box-sizing: border-box; /* Ensure padding and border are included in total width and height */
-        padding: 0 2px; /* Adjust padding as needed */
-        text-align: left; /* Match the table cell text alignment */
-      }
-      #datePicker {
-        padding-left: 6px;
-      }
-
-      /* Style for dropdowns inside the table cells */
-      table select {
-        height: 100%; /* Match the table cell height */
-        font-family: 'Oswald', sans-serif;
-        font-size: 20px;
-        font-weight: bold;
-        color: #000000; /* Text color */
-        background-color: #ffffff; /* Same as the data-cell background */
-        border: 0px solid black; /* Same as the table cell border */
-        box-sizing: border-box; /* Ensure padding and border are included in total width and height */
-        padding: 0 2px; /* Adjust padding as needed */
-        text-align: left; /* Match the table cell text alignment */
-      }
-      .playerDropdown {
-        padding-top: 0px;
-        padding-bottom: 0px;
-        text-align: right;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        text-align: center;
+        font-family: var(--font-select);
         font-size: 18px;
-        font-weight: 1;
-        font-weight: bold;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        caret-color: var(--accent-ink);
       }
+      .scoreInput::placeholder { color: color-mix(in srgb, var(--text) 25%, transparent); }
 
-      input[type=number],
-      input[type='number']::-webkit-inner-spin-button, 
-      input[type='number']::-webkit-outer-spin-button { 
-          -webkit-appearance: none;
-          margin: 0;
-          text-align: center;
-      }
-
-      #loadingOverlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
+      .info-field select,
+      #datePicker,
+      table select {
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column; 
+        width: 100%;
+        padding: 0 8px;
+        font-family: var(--font-select);
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--text);
+        background-color: transparent;
+        border: 0;
+        outline: none;
+        text-align: left;
+        cursor: pointer;
+        color-scheme: var(--scheme);   /* dark calendar popup + icons */
+      }
+      #datePicker { padding-left: 10px; }
+
+      /* Dropdown lists themselves */
+      select option {
+        background-color: var(--menu-bg);
+        color: var(--text);
+        font-family: var(--font-select);
       }
 
-      .spinner svg {
-        width: 120px;
-        height: 120px;
-        animation: spin 1s linear infinite;
+      table select.playerDropdown {
+        text-align: right;
+        font-size: 17px;
+        font-weight: 300;
       }
 
-      @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+      /* Girls header text (mirrors the boys selections) */
+      #girlsLocation, #girlsDate, #girlsAwayTeam, #girlsHomeTeam {
+        font-family: var(--font-select);
+        font-weight: 300;
+        font-size: 18px;
+        color: var(--text-dim);
       }
 
-      .loadingText {
-          font-family: 'Oswald', sans-serif;
-          font-size: 36px;
-          font-weight: bold;
-          color: white;
-          margin-top: -20px;
-         text-shadow: 
-          1px 1px 0px black, /* Right shadow */
-          -1px 1px 0px black, /* Left shadow */
-          1px -1px 0px black, /* Top shadow */
-          -1px -1px 0px black; /* Bottom shadow */
+      /* Hide the up/down spinner on number inputs.
+         Kept as separate rules: a selector list containing a -webkit- pseudo-element
+         is dropped entirely by Firefox, which left the spinners showing there. */
+      input[type=number] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+        margin: 0;
+        text-align: center;
+      }
+      input[type=number]::-webkit-inner-spin-button,
+      input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+        display: none;
       }
 
+      /* ===== Loading overlay ===== */
       #loadingOverlay {
         position: fixed;
         inset: 0;
-        display: none; 
+        display: none;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        background: rgba(0,0,0,0.3);
+        background: rgba(5, 10, 18, 0.7);
+        backdrop-filter: blur(4px);
         z-index: 9999;
       }
+      .spinner { color: var(--text-strong); }   /* white ball */
+      .spinner svg {
+        width: 110px;
+        height: 110px;
+        animation: spin 1s linear infinite;
+        filter: drop-shadow(0 0 14px color-mix(in srgb, var(--boys) 50%, transparent));
+      }
+      @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .loadingText {
+        margin-top: 14px;
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 400;
+        color: var(--boys-ink);                  /* accent blue text */
+      }
 
-      /* Modal overlay */
+      /* ===== Message modal ===== */
       #messageOverlay {
         position: fixed;
         inset: 0;
-        background: rgba(0,0,0,0.4);
         display: none;          /* shown via JS */
         justify-content: center;
         align-items: center;
+        background: rgba(5, 10, 18, 0.65);
+        backdrop-filter: blur(4px);
         z-index: 10000;
       }
-
       .messageOverlay-content {
-        background: #ffffff;
-        padding: 20px 24px;
         max-width: 600px;
         width: 90%;
-        border-radius: 8px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        padding: 24px 28px;
+        background: var(--modal-bg);
+        color: var(--text);
+        border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+        border-radius: 16px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
         font-size: 16px;
+        line-height: 1.5;
       }
-
-      #messageBody {
-        margin-top: 8px;
-        text-align: center !important;
-      }
-
+      #messageTitle { font-size: 34px; color: var(--text-strong); }
+      #messageBody { margin-top: 8px; text-align: center !important; }
+      #messageBody ul { padding-left: 20px; margin-left: 0; text-align: left !important; }
+      #messageBody p { text-align: left !important; }
       #messageLinks a {
         display: inline-block;
         margin-top: 8px;
       }
+      /* All popup links (team rows, duplicate rows, admin emails) in the accent blue */
+      .messageOverlay-content a,
+      .messageOverlay-content a:visited {
+        color: var(--boys-ink);
+        font-weight: 600;
+        text-decoration-color: color-mix(in srgb, var(--boys-ink) 45%, transparent);
+        text-underline-offset: 3px;
+      }
+      .messageOverlay-content a:hover { color: var(--text-strong); }
 
-      .messageOverlay-buttons {
-        margin-top: 16px;
-        text-align: right;
+      /* Success popup: one column of sheet links per team */
+      .result-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .result-links-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 10px 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .result-links-team {
+        font-weight: 600;
+        color: var(--text-strong);
+        margin-bottom: 2px;
+      }
+      .result-links-team span { font-weight: 400; color: var(--text-dim); }
+      #messageLinks .result-links-col a { margin-top: 4px; }
+      .messageOverlay-buttons { margin-top: 18px; text-align: right; }
+      .messageOverlay-buttons button { margin-left: 8px; }
+
+      /* ===== Phones & small tablets ===== */
+      @media (max-width: 900px) {
+        :root {
+          --page-w: calc(100vw - 16px);
+          --card-pad: 10px;
+          --title-h: 50px;
+          --row-h: 44px;              /* comfortable tap targets */
+        }
+        body { padding: 16px 0 40px; }
+        h1 { font-size: 32px; margin-bottom: 14px; }
+
+        /* Division on its own line; Clear All and Submit far apart below it */
+        #header-buttons-div {
+          flex-wrap: wrap;
+          padding: 12px;
+          gap: 12px;
+          margin-bottom: 18px;
+        }
+        #divisionSelect { order: -1; width: 100%; }
+        #header-buttons-div .button-30 {
+          width: auto;
+          min-width: 0;
+          flex: 0 1 44%;          /* kept apart so they aren't easy to mis-tap */
+          padding: 0 10px;
+          font-size: 21px;
+        }
+        .col-head-row td { white-space: nowrap; }
+
+        .match-card h2 { font-size: 28px; }
+
+        /* One info item per line */
+        .match-info { grid-template-columns: 36fr 64fr; }
+        .match-info > :nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
+        .match-info > :nth-last-child(-n+2) { border-bottom: none; }
+        .info-field { border-right: none; }
+
+        /* Away above Home */
+        .teams { grid-template-columns: 1fr; gap: 22px; }
+
+        .bowling-scores td:first-child { width: 37%; }
+        .bowling-scores td:not(:first-child) { width: 15.75%; }
+
+        /* iOS zooms into any field under 16px, so keep these at 16px+ */
+        .scoreInput,
+        .info-field select, #datePicker, table select,
+        #girlsLocation, #girlsDate, #girlsAwayTeam, #girlsHomeTeam { font-size: 16px; }
+        table select.playerDropdown { font-size: 16px; padding: 0 4px; }
+
+        .col-head-row td,
+        .totals-row td:first-child,
+        .points-row td:first-child,
+        .result-row td:nth-child(2),
+        .result-row td:nth-child(4),
+        .info-label { font-size: 18px; }
+        .totals-row td { font-size: 16px; }
+        .result-row td:nth-child(2),
+        .result-row td:nth-child(4) { font-size: 15px; white-space: nowrap; }
+        .result-row td[id$="PointsWon"],
+        .result-row td[id$="PointsLost"] { font-size: 19px; }
       }
 
-      .messageOverlay-buttons button {
-        margin-left: 8px;
-      }
-      #messageBody ul {
-        padding-left: 20px;   /* nicer indentation */
-        margin-left: 0;
-        text-align: left !important;
-      }
-
-      #messageBody p {
-        text-align: left !important;
+      @media (max-width: 420px) {
+        h1 { font-size: 27px; }
+        .col-head-row td { font-size: 15px; }
+        .bowling-scores td:first-child { width: 40%; }
+        .bowling-scores td:not(:first-child) { width: 15%; }
+        .result-row td:nth-child(2),
+        .result-row td:nth-child(4) { font-size: 14px; }
       }
 
-
-</style>
+      @media (max-width: 360px) {
+        .col-head-row td { font-size: 13px; }
+      }
+    </style>
 <script>
   // Calls the Cloudflare relay (functions/api/[action].js), which forwards to
   // the Apps Script web app (Api.js → doPost). Always resolves to the JSON
@@ -346,7 +666,14 @@
         updateAllPlayerTotals();
     }).catch(function(error) {
         console.error('Failed to load roster data:', error);
-        alert('Error loading roster data. Please try again later.');
+        showMessageOverlay({
+          title: 'Could Not Load Rosters',
+          bodyHtml: '<p>The player rosters could not be loaded. Please refresh the page and try again. ' +
+                    'If this keeps happening, contact the league administrator.</p>',
+          primaryText: 'Refresh Page',
+          secondaryText: 'Close',
+          onPrimary: function () { window.location.reload(); }
+        });
     });
 });
 
@@ -632,12 +959,19 @@ function loadStateFromLocalStorage() {
     document.getElementById('loadingOverlay').style.display = 'none'; // Hide loading icon
 }
 
+  // "Clear All" button: themed confirmation popup instead of the browser's confirm()
   function clearAllEntries() {
-    const userConfirmed = confirm(
-      "Are you sure you want to clear all entries? This action cannot be undone."
-    );
-    if (!userConfirmed) return;
+    showMessageOverlay({
+      title: 'Clear All Entries?',
+      bodyHtml: '<p>This will erase the division, teams, location, date, and every player and score on this page.</p>' +
+                '<p><strong>This cannot be undone.</strong></p>',
+      primaryText: 'Clear All',
+      secondaryText: 'Cancel',
+      onPrimary: doClearAllEntries
+    });
+  }
 
+  function doClearAllEntries() {
     try {
       console.log('Clearing all inputs and localStorage...');
       isLoading = true;  // prevent saveStateToLocalStorage from running during reset
@@ -714,6 +1048,7 @@ function loadStateFromLocalStorage() {
       if (girlsHomeTeamEl) girlsHomeTeamEl.innerText = "Home Team";
       if (girlsAwayTeamEl) girlsAwayTeamEl.innerText = "Away Team";
       if (girlsLocationEl) girlsLocationEl.innerText = "Location";
+      updateTeamLabels();
 
       // Links area (if present)
       const sheetLinksEl = document.getElementById("sheetLinks");
@@ -811,6 +1146,7 @@ function loadStateFromLocalStorage() {
       if (girlsHomeTeamEl) girlsHomeTeamEl.innerText = "Home Team";
       if (girlsAwayTeamEl) girlsAwayTeamEl.innerText = "Away Team";
       if (girlsLocationEl) girlsLocationEl.innerText = "Location";
+      updateTeamLabels();
 
       const sheetLinksEl = document.getElementById("sheetLinks");
       if (sheetLinksEl) {
@@ -1232,6 +1568,7 @@ function updatePointsWonAndLost() {
         awayTeamDropdownSelect.appendChild(awayOption);
       });
     }
+    updateTeamLabels();
   }
 
 
@@ -1251,11 +1588,37 @@ function updatePointsWonAndLost() {
     }
   }
 
+  // "Submit Match" button: themed confirmation popup instead of the browser's confirm()
   function submitForm() {
-    // Optional initial confirm
-    var userConfirmed = confirm('Are you sure you want to submit?');
-    if (!userConfirmed) return;
+    function textOf(id) {
+      var el = document.getElementById(id);
+      if (!el || !el.value) return '';
+      var opt = el.options ? el.options[el.selectedIndex] : null;
+      return (opt ? opt.text : el.value).replace(/_/g, ' ');
+    }
+    var away = textOf('awayTeamDropdownSelect');
+    var home = textOf('homeTeamDropdownSelect');
+    var loc  = textOf('locationDropdown');
+    var date = document.getElementById('girlsDate').innerText;   // already mm/dd/yyyy
+    var summary = '';
+    if (away && home) {
+      summary = '<p style="text-align:center !important;font-size:18px;line-height:1.35;margin:14px 0 6px;">' +
+                '<strong>' + away + '</strong> (Away)<br>' +
+                '<span style="opacity:.75;font-size:16px;">at</span><br>' +
+                '<strong>' + home + '</strong> (Home)</p>' +
+                '<p style="text-align:center !important;margin:0 0 12px;opacity:.8;">' +
+                [loc, document.getElementById('datePicker').value ? date : ''].filter(Boolean).join(' &middot; ') + '</p>';
+    }
+    showMessageOverlay({
+      title: 'Submit This Match?',
+      bodyHtml: summary + '<p>Make sure every player and score is correct. Once submitted, changes have to be made by an administrator.</p>',
+      primaryText: 'Submit',
+      secondaryText: 'Cancel',
+      onPrimary: runSubmitForm
+    });
+  }
 
+  function runSubmitForm() {
     // These were for the old inline message areas; we can safely no-op if they don't exist
     var linkElement = document.getElementById('sheetLinks');
     if (linkElement) {
@@ -1547,7 +1910,7 @@ function updatePointsWonAndLost() {
         // Scores are saved even if the summary email fails, so this is just a note
         if (success && response.emailSent === false) {
           console.warn('Summary email not sent:', response.emailError);
-          bodyHtml += '<p style="color:#a15c00;">Note: the summary email could not be sent' +
+          bodyHtml += '<p style="color:#f5b942;">Note: the summary email could not be sent' +
             (response.emailError ? ' (' + String(response.emailError).replace(/</g, '&lt;') + ')' : '') +
             '. Your scores ARE saved.</p>';
         }
@@ -1564,26 +1927,39 @@ function updatePointsWonAndLost() {
         if (response.links && response.links.length) {
           linksHtml += '<p>To view on the spreadsheet, use the links below:</p>';
 
+          // Group links into one column per team (Away left, Home right),
+          // with Boys above Girls in each column.
+          var columns = {};      // teamName -> [{gender, url}]
+          var teamOrder = [];
           response.links.forEach(function (linkData) {
-            var id      = linkData.sheetId;
-            var gid     = linkData.gid;
-            var row     = linkData.row;
-            var team    = linkData.teamName;
-            var gender  = linkData.gender || '';   // "Boys" / "Girls" if present
-
-            var link = 'https://docs.google.com/spreadsheets/d/' +
-                      id +
-                      '/edit#gid=' + gid +
-                      '&range=A' + (row - 1);
-
-            var label = team;
-            if (gender) {
-              label = team + ' ' + gender;         // e.g. "Arbor_View Boys"
-            }
-
-            linksHtml += '<a href="' + link + '" target="_blank">' +
-                        label + '</a><br>';
+            var team = linkData.teamName;
+            var url  = 'https://docs.google.com/spreadsheets/d/' + linkData.sheetId +
+                       '/edit#gid=' + linkData.gid + '&range=A' + (linkData.row - 1);
+            if (!columns[team]) { columns[team] = []; teamOrder.push(team); }
+            columns[team].push({ gender: linkData.gender || 'Match', url: url });
           });
+          function sideOf(team) {
+            return team === awayTeam ? 'Away' : team === homeTeam ? 'Home' : '';
+          }
+          teamOrder.sort(function (a, b) {
+            var rank = { Away: 0, Home: 1, '': 2 };
+            return rank[sideOf(a)] - rank[sideOf(b)];
+          });
+          var genderRank = { Boys: 0, Girls: 1 };
+          linksHtml += '<div class="result-links">' + teamOrder.map(function (team) {
+            var side = sideOf(team);
+            var items = columns[team].sort(function (a, b) {
+              return (genderRank[a.gender] !== undefined ? genderRank[a.gender] : 2) -
+                     (genderRank[b.gender] !== undefined ? genderRank[b.gender] : 2);
+            });
+            return '<div class="result-links-col">' +
+                     '<div class="result-links-team">' + team.replace(/_/g, ' ') +
+                       (side ? ' <span>(' + side + ')</span>' : '') + '</div>' +
+                     items.map(function (it) {
+                       return '<a href="' + it.url + '" target="_blank">' + it.gender + '</a>';
+                     }).join('') +
+                   '</div>';
+          }).join('') + '</div>';
         }
 
         showMessageOverlay({
@@ -1661,6 +2037,7 @@ function homeTeamSelection() {
   }
 
   attachEventListeners();
+  updateTeamLabels();
 }
 
 
@@ -1693,6 +2070,17 @@ function awayTeamSelection() {
   }
 
   attachEventListeners();
+  updateTeamLabels();
+}
+
+// Fill the sticky "Away · Team" / "Home · Team" labels from the team dropdowns
+function updateTeamLabels() {
+  var away = document.getElementById('awayTeamDropdownSelect').value || '';
+  var home = document.getElementById('homeTeamDropdownSelect').value || '';
+  ['boys', 'girls'].forEach(function (g) {
+    document.getElementById(g + 'AwayTeamLabel').textContent = away.replace(/_/g, ' ');
+    document.getElementById(g + 'HomeTeamLabel').textContent = home.replace(/_/g, ' ');
+  });
 }
 
 function handleRosterDropdowns(prefix, roster) {
@@ -1722,15 +2110,15 @@ function clearAllPlayerDropdowns(prefix) {
   </head>
   <body>
     <header>
-      <h1 style="color:black;">Southern Nevada Bowling Match Submission</h1>
+      <h1>Southern Nevada Bowling Match Submission</h1>
     </header>
    <div id="loadingOverlay">
       <div class="spinner">
         <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 24 24">
-            <path fill="black" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10s10-4.486 10-10S17.514 2 12 2m0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8s8 3.589 8 8s-3.589 8-8 8"/>
-            <circle cx="7.5" cy="10.5" r="1.5" fill="black"/>
-            <circle cx="10.5" cy="7.5" r="1.5" fill="black"/>
-            <circle cx="11.5" cy="11.5" r="1.5" fill="black"/>
+            <path fill="currentColor" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10s10-4.486 10-10S17.514 2 12 2m0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8s8 3.589 8 8s-3.589 8-8 8"/>
+            <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"/>
+            <circle cx="10.5" cy="7.5" r="1.5" fill="currentColor"/>
+            <circle cx="11.5" cy="11.5" r="1.5" fill="currentColor"/>
         </svg>
       </div>
       <div class="loadingText">Please wait...</div>
@@ -1762,12 +2150,12 @@ function clearAllPlayerDropdowns(prefix) {
       <button class="button-30" onclick="submitForm()">Submit Match</button>
     </div>
     <main>
-      <h2>Boys Match</h2>
-      <table class="bowling-scores boys-team">
-        <tr>
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Location:</td>
-            <td class="data-cell" colspan="4"><select class="dlhaDropdowns" id="locationDropdown" onchange="updateLocation()">
-              <option value="" selected disabled>Select Location</option>
+      <section class="match-card boys-card">
+        <h2>Boys Match</h2>
+        <div class="match-info">
+          <div class="info-label">Location:</div>
+          <div class="info-field"><select class="dlhaDropdowns" id="locationDropdown" onchange="updateLocation()">
+            <option value="" selected disabled>Select Location</option>
               <option value="Gold Coast">Gold Coast</option>
               <option value="Orleans">Orleans</option>
               <option value="Sams Town">Sams Town</option>
@@ -1776,421 +2164,408 @@ function clearAllPlayerDropdowns(prefix) {
               <option value="Sun Coast">Sun Coast</option>
               <option value="Sunset">Sunset</option>
               <option value="Virgin River">Virgin River</option>
-            </select></td>
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Date:</td>
-            <td class="data-cell" colspan="4"><input type="date" id="datePicker" onchange="updateDate()"></td>
-        </tr>
-        <tr>
-          <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Away Team:</td>
-            <td class="data-cell" colspan="4"><select class="dlhaDropdowns" id="awayTeamDropdownSelect" onchange="awayTeamSelection()">
-          <option value="" selected disabled>Select Team</option>
-        </select></td>
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Home Team:</td>
-            <td class="data-cell" colspan="4"><select class="dlhaDropdowns" id="homeTeamDropdownSelect" onchange="homeTeamSelection()">
-          <option value="" selected disabled>Select Team</option>
-        </select></td>
-            
-        </tr>
-        <tr>
-          <td class="header-cell" colspan="1">Player</td>
-          <td class="header-cell" colspan="1">Game 1</td>
-          <td class="header-cell" colspan="1">Game 2</td>
-          <td class="header-cell" colspan="1">Game 3</td>
-          <td class="header-cell" colspan="1">Total</td>
-          <td class="header-cell" colspan="1">Player</td>
-          <td class="header-cell" colspan="1">Game 1</td>
-          <td class="header-cell" colspan="1">Game 2</td>
-          <td class="header-cell" colspan="1">Game 3</td>
-          <td class="header-cell" colspan="1">Total</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown1" colspan="1"><select class="playerDropdown" id="boysAwayPlayer1"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer1Game1" name="boysAwayPlayer1Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer1Game2" name="boysAwayPlayer1Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer1Game3" name="boysAwayPlayer1Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer1Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown1" colspan="1"><select class="playerDropdown" id="boysHomePlayer1"><option value="" selected></option></select></td> 
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer1Game1" name="boysHomePlayer1Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer1Game2" name="boysHomePlayer1Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer1Game3" name="boysHomePlayer1Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer1Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown2" colspan="1"><select class="playerDropdown" id="boysAwayPlayer2"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer2Game1" name="boysAwayPlayer2Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer2Game2" name="boysAwayPlayer2Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer2Game3" name="boysAwayPlayer2Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer2Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown2" colspan="1"><select class="playerDropdown" id="boysHomePlayer2"><option value="" selected></option></select></td> 
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer2Game1" name="boysHomePlayer2Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer2Game2" name="boysHomePlayer2Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer2Game3" name="boysHomePlayer2Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer2Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown3" colspan="1"><select class="playerDropdown" id="boysAwayPlayer3"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer3Game1" name="boysAwayPlayer3Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer3Game2" name="boysAwayPlayer3Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer3Game3" name="boysAwayPlayer3Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer3Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown3" colspan="1"><select class="playerDropdown" id="boysHomePlayer3"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer3Game1" name="boysHomePlayer3Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer3Game2" name="boysHomePlayer3Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer3Game3" name="boysHomePlayer3Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer3Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown4" colspan="1"><select class="playerDropdown" id="boysAwayPlayer4"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer4Game1" name="boysAwayPlayer4Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer4Game2" name="boysAwayPlayer4Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer4Game3" name="boysAwayPlayer4Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer4Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown4" colspan="1"><select class="playerDropdown" id="boysHomePlayer4"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer4Game1" name="boysHomePlayer4Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer4Game2" name="boysHomePlayer4Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer4Game3" name="boysHomePlayer4Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer4Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown5" colspan="1"><select class="playerDropdown" id="boysAwayPlayer5"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer5Game1" name="boysAwayPlayer5Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer5Game2" name="boysAwayPlayer5Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer5Game3" name="boysAwayPlayer5Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer5Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown5" colspan="1"><select class="playerDropdown" id="boysHomePlayer5"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer5Game1" name="boysHomePlayer5Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer5Game2" name="boysHomePlayer5Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer5Game3" name="boysHomePlayer5Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer5Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown6" colspan="1"><select class="playerDropdown" id="boysAwayPlayer6"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer6Game1" name="boysAwayPlayer6Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer6Game2" name="boysAwayPlayer6Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer6Game3" name="boysAwayPlayer6Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer6Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown6" colspan="1"><select class="playerDropdown" id="boysHomePlayer6"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer6Game1" name="boysHomePlayer6Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer6Game2" name="boysHomePlayer6Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer6Game3" name="boysHomePlayer6Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer6Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown7" colspan="1"><select class="playerDropdown" id="boysAwayPlayer7"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer7Game1" name="boysAwayPlayer7Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer7Game2" name="boysAwayPlayer7Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer7Game3" name="boysAwayPlayer7Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer7Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown7" colspan="1"><select class="playerDropdown" id="boysHomePlayer7"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer7Game1" name="boysHomePlayer7Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer7Game2" name="boysHomePlayer7Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer7Game3" name="boysHomePlayer7Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer7Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown8" colspan="1"><select class="playerDropdown" id="boysAwayPlayer8"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer8Game1" name="boysAwayPlayer8Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer8Game2" name="boysAwayPlayer8Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer8Game3" name="boysAwayPlayer8Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer8Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown8" colspan="1"><select class="playerDropdown" id="boysHomePlayer8"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer8Game1" name="boysHomePlayer8Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer8Game2" name="boysHomePlayer8Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer8Game3" name="boysHomePlayer8Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer8Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown9" colspan="1"><select class="playerDropdown" id="boysAwayPlayer9"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer9Game1" name="boysAwayPlayer9Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer9Game2" name="boysAwayPlayer9Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer9Game3" name="boysAwayPlayer9Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer9Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown9" colspan="1"><select class="playerDropdown" id="boysHomePlayer9"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer9Game1" name="boysHomePlayer9Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer9Game2" name="boysHomePlayer9Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer9Game3" name="boysHomePlayer9Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer9Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown10" colspan="1"><select class="playerDropdown" id="boysAwayPlayer10"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer10Game1" name="boysAwayPlayer10Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer10Game2" name="boysAwayPlayer10Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer10Game3" name="boysAwayPlayer10Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer10Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown10" colspan="1"><select class="playerDropdown" id="boysHomePlayer10"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer10Game1" name="boysHomePlayer10Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer10Game2" name="boysHomePlayer10Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer10Game3" name="boysHomePlayer10Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer10Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown11" colspan="1"><select class="playerDropdown" id="boysAwayPlayer11"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer11Game1" name="boysAwayPlayer11Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer11Game2" name="boysAwayPlayer11Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer11Game3" name="boysAwayPlayer11Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer11Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown11" colspan="1"><select class="playerDropdown" id="boysHomePlayer11"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer11Game1" name="boysHomePlayer11Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer11Game2" name="boysHomePlayer11Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer11Game3" name="boysHomePlayer11Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer11Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="boysAwayPlayerDropdown12" colspan="1"><select class="playerDropdown" id="boysAwayPlayer12"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer12Game1" name="boysAwayPlayer12Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer12Game2" name="boysAwayPlayer12Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysAwayPlayer12Game3" name="boysAwayPlayer12Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysAwayPlayer12Total" colspan="1">0</td>
-          <td class="data-cell" id="boysHomePlayerDropdown12" colspan="1"><select class="playerDropdown" id="boysHomePlayer12"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer12Game1" name="boysHomePlayer12Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer12Game2" name="boysHomePlayer12Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="boysHomePlayer12Game3" name="boysHomePlayer12Game3" placeholder="0"></td>
-          <td class="header-cell" id="boysHomePlayer12Total" colspan="1">0</td>
-        </tr>
-        <tr>
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Totals:</td> 
-            <td class="header-cell" id="boysAwayGame1Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysAwayGame2Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysAwayGame3Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysAwayGameTotalTotals" colspan="1">0</td> 
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Totals:</td> 
-            <td class="header-cell" id="boysHomeGame1Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGame2Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGame3Totals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGameTotalTotals"colspan="1">0</td> 
-        </tr>
-        <tr>
-          <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Point Totals:</td> 
-            <td class="header-cell" id="boysawayGame1PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysawayGame2PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysawayGame3PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysawayGamePointTotalTotals"colspan="1">0</td> 
-            <td class="header-cell" colspan="1" style="text-align: right; padding-right: 10px;">Point Totals:</td> 
-            <td class="header-cell" id="boysHomeGame1PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGame2PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGame3PointTotals" colspan="1">0</td> 
-            <td class="header-cell" id="boysHomeGamePointTotalTotals"colspan="1">0</td> 
-        </tr>
-        <tr>
-          <td colspan="1" style="background-color: #d9d9d9; border-bottom: 0px; border-left: 0px;"></td> 
-            <td class="header-cell" colspan="1">Pts Won:</td> 
-            <td class="header-cell" id="boysAwayPointsWon" colspan="1">0</td> 
-            <td class="header-cell" colspan="1">Pts Lost:</td> 
-            <td class="header-cell" id="boysAwayPointsLost" colspan="1">0</td> 
-            <td colspan="1" style="background-color: #d9d9d9; border-bottom: 0px; border-left: 0px;"></td> 
-            <td class="header-cell" colspan="1">Pts Won:</td> 
-            <td class="header-cell" id="boysHomePointsWon" colspan="1">0</td> 
-            <td class="header-cell" colspan="1">Pts Lost:</td> 
-            <td class="header-cell" id="boysHomePointsLost" colspan="1">0</td> 
-        </tr>
-      </table>
-      <h2>Girls Match</h2>
-      <table class="bowling-scores girls-team">
-        <tr>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Location:</td>
-            <td id="girlsLocation" class="data-cell" colspan="4" style="text-align: left; padding-left: 6px;">Location</td>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Date:</td>
-            <td id="girlsDate" class="data-cell" colspan="4" style="text-align: left; padding-left: 6px;">mm/dd/yyyy</td>
-        </tr>
-        <tr>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Away Team:</td>
-            <td id="girlsAwayTeam" class="data-cell" colspan="4" style="text-align: left; padding-left: 6px;">Away Team</td>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Home Team:</td>
-            <td id="girlsHomeTeam" class="data-cell" colspan="4" style="text-align: left; padding-left: 6px;">Home Team</td>
-        </tr>
-        <tr>
-            <td class="header-cell-girls" colspan="1">Player</td>
-            <td class="header-cell-girls" colspan="1">Game 1</td>
-            <td class="header-cell-girls" colspan="1">Game 2</td>
-            <td class="header-cell-girls" colspan="1">Game 3</td>
-            <td class="header-cell-girls" colspan="1">Total</td>
-            <td class="header-cell-girls" colspan="1">Player</td>
-            <td class="header-cell-girls" colspan="1">Game 1</td>
-            <td class="header-cell-girls" colspan="1">Game 2</td>
-            <td class="header-cell-girls" colspan="1">Game 3</td>
-            <td class="header-cell-girls" colspan="1">Total</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown1" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer1"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer1Game1" name="girlsAwayPlayer1Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer1Game2" name="girlsAwayPlayer1Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer1Game3" name="girlsAwayPlayer1Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer1Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown1" colspan="1"><select class="playerDropdown" id="girlsHomePlayer1"><option value="" selected></option></select></td> 
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer1Game1" name="girlsHomePlayer1Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer1Game2" name="girlsHomePlayer1Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer1Game3" name="girlsHomePlayer1Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer1Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown2" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer2"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer2Game1" name="girlsAwayPlayer2Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer2Game2" name="girlsAwayPlayer2Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer2Game3" name="girlsAwayPlayer2Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer2Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown2" colspan="1"><select class="playerDropdown" id="girlsHomePlayer2"><option value="" selected></option></select></td> 
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer2Game1" name="girlsHomePlayer2Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer2Game2" name="girlsHomePlayer2Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer2Game3" name="girlsHomePlayer2Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer2Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown3" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer3"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer3Game1" name="girlsAwayPlayer3Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer3Game2" name="girlsAwayPlayer3Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer3Game3" name="girlsAwayPlayer3Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer3Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown3" colspan="1"><select class="playerDropdown" id="girlsHomePlayer3"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer3Game1" name="girlsHomePlayer3Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer3Game2" name="girlsHomePlayer3Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer3Game3" name="girlsHomePlayer3Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer3Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown4" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer4"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer4Game1" name="girlsAwayPlayer4Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer4Game2" name="girlsAwayPlayer4Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer4Game3" name="girlsAwayPlayer4Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer4Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown4" colspan="1"><select class="playerDropdown" id="girlsHomePlayer4"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer4Game1" name="girlsHomePlayer4Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer4Game2" name="girlsHomePlayer4Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer4Game3" name="girlsHomePlayer4Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer4Total" colspan="1">0</td> 
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown5" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer5"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer5Game1" name="girlsAwayPlayer5Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer5Game2" name="girlsAwayPlayer5Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer5Game3" name="girlsAwayPlayer5Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer5Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown5" colspan="1"><select class="playerDropdown" id="girlsHomePlayer5"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer5Game1" name="girlsHomePlayer5Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer5Game2" name="girlsHomePlayer5Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer5Game3" name="girlsHomePlayer5Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer5Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown6" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer6"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer6Game1" name="girlsAwayPlayer6Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer6Game2" name="girlsAwayPlayer6Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer6Game3" name="girlsAwayPlayer6Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer6Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown6" colspan="1"><select class="playerDropdown" id="girlsHomePlayer6"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer6Game1" name="girlsHomePlayer6Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer6Game2" name="girlsHomePlayer6Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer6Game3" name="girlsHomePlayer6Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer6Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown7" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer7"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer7Game1" name="girlsAwayPlayer7Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer7Game2" name="girlsAwayPlayer7Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer7Game3" name="girlsAwayPlayer7Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer7Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown7" colspan="1"><select class="playerDropdown" id="girlsHomePlayer7"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer7Game1" name="girlsHomePlayer7Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer7Game2" name="girlsHomePlayer7Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer7Game3" name="girlsHomePlayer7Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer7Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown8" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer8"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer8Game1" name="girlsAwayPlayer8Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer8Game2" name="girlsAwayPlayer8Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer8Game3" name="girlsAwayPlayer8Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer8Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown8" colspan="1"><select class="playerDropdown" id="girlsHomePlayer8"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer8Game1" name="girlsHomePlayer8Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer8Game2" name="girlsHomePlayer8Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer8Game3" name="girlsHomePlayer8Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer8Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown9" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer9"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer9Game1" name="girlsAwayPlayer9Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer9Game2" name="girlsAwayPlayer9Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer9Game3" name="girlsAwayPlayer9Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer9Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown9" colspan="1"><select class="playerDropdown" id="girlsHomePlayer9"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer9Game1" name="girlsHomePlayer9Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer9Game2" name="girlsHomePlayer9Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer9Game3" name="girlsHomePlayer9Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer9Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown10" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer10"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer10Game1" name="girlsAwayPlayer10Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer10Game2" name="girlsAwayPlayer10Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer10Game3" name="girlsAwayPlayer10Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer10Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown10" colspan="1"><select class="playerDropdown" id="girlsHomePlayer10"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer10Game1" name="girlsHomePlayer10Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer10Game2" name="girlsHomePlayer10Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer10Game3" name="girlsHomePlayer10Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer10Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown11" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer11"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer11Game1" name="girlsAwayPlayer11Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer11Game2" name="girlsAwayPlayer11Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer11Game3" name="girlsAwayPlayer11Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer11Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown11" colspan="1"><select class="playerDropdown" id="girlsHomePlayer11"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer11Game1" name="girlsHomePlayer11Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer11Game2" name="girlsHomePlayer11Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer11Game3" name="girlsHomePlayer11Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer11Total" colspan="1">0</td>
-        </tr>
-        <tr>
-          <td class="data-cell" id="girlsAwayPlayerDropdown12" colspan="1"><select class="playerDropdown" id="girlsAwayPlayer12"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer12Game1" name="girlsAwayPlayer12Game1" placeholder="0" onchange=""></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer12Game2" name="girlsAwayPlayer12Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsAwayPlayer12Game3" name="girlsAwayPlayer12Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsAwayPlayer12Total" colspan="1">0</td>
-          <td class="data-cell" id="girlsHomePlayerDropdown12" colspan="1"><select class="playerDropdown" id="girlsHomePlayer12"><option value="" selected></option></select></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer12Game1" name="girlsHomePlayer12Game1" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer12Game2" name="girlsHomePlayer12Game2" placeholder="0"></td>
-          <td class="data-cell" colspan="1"><input type="number" class="scoreInput" id="girlsHomePlayer12Game3" name="girlsHomePlayer12Game3" placeholder="0"></td>
-          <td class="header-cell-girls" id="girlsHomePlayer12Total" colspan="1">0</td>
-        </tr>
-        <tr>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Totals:</td> 
-            <td class="header-cell-girls" id="girlsAwayGame1Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsAwayGame2Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsAwayGame3Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsAwayGameTotalTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Totals:</td> 
-            <td class="header-cell-girls" id="girlsHomeGame1Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGame2Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGame3Totals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGameTotalTotals"colspan="1">0</td> 
-        </tr>
-        <tr>
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Point Totals:</td> 
-            <td class="header-cell-girls" id="girlsawayGame1PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsawayGame2PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsawayGame3PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsawayGamePointTotalTotals"colspan="1">0</td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Point Totals:</td> 
-            <td class="header-cell-girls" id="girlsHomeGame1PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGame2PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGame3PointTotals" colspan="1">0</td> 
-            <td class="header-cell-girls" id="girlsHomeGamePointTotalTotals"colspan="1">0</td> 
-        </tr>
-        <tr>
-            <td colspan="1" style="background-color: #d9d9d9; border-bottom: 0px; border-left: 0px;"></td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Pts Won:</td> 
-            <td class="header-cell-girls" id="girlsAwayPointsWon" colspan="1">0</td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Pts Lost:</td> 
-            <td class="header-cell-girls" id="girlsAwayPointsLost" colspan="1">0</td> 
-            <td colspan="1" style="background-color: #d9d9d9; border-bottom: 0px; border-left: 0px;"></td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Pts Won:</td> 
-            <td class="header-cell-girls" id="girlsHomePointsWon" colspan="1">0</td> 
-            <td class="header-cell-girls" colspan="1" style="text-align: right; padding-right: 10px;">Pts Lost:</td> 
-            <td class="header-cell-girls" id="girlsHomePointsLost" colspan="1">0</td>  
-        </tr>
-      </table>
+          </select></div>
+          <div class="info-label">Date:</div>
+          <div class="info-field"><input type="date" id="datePicker" onchange="updateDate()"></div>
+          <div class="info-label">Away Team:</div>
+          <div class="info-field"><select class="dlhaDropdowns" id="awayTeamDropdownSelect" onchange="awayTeamSelection()">
+            <option value="" selected disabled>Select Team</option>
+          </select></div>
+          <div class="info-label">Home Team:</div>
+          <div class="info-field"><select class="dlhaDropdowns" id="homeTeamDropdownSelect" onchange="homeTeamSelection()">
+            <option value="" selected disabled>Select Team</option>
+          </select></div>
+        </div>
+        <div class="teams">
+          <div class="team-block team-away">
+            <div class="team-label"><span class="team-side">Away</span><span class="team-name" id="boysAwayTeamLabel"></span></div>
+            <table class="bowling-scores boys-team">
+              <tr class="col-head-row"><td class="header-cell">Player</td><td class="header-cell">Game 1</td><td class="header-cell">Game 2</td><td class="header-cell">Game 3</td><td class="header-cell">Total</td></tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown1"><select class="playerDropdown" id="boysAwayPlayer1"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer1Game1" name="boysAwayPlayer1Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer1Game2" name="boysAwayPlayer1Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer1Game3" name="boysAwayPlayer1Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer1Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown2"><select class="playerDropdown" id="boysAwayPlayer2"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer2Game1" name="boysAwayPlayer2Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer2Game2" name="boysAwayPlayer2Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer2Game3" name="boysAwayPlayer2Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer2Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown3"><select class="playerDropdown" id="boysAwayPlayer3"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer3Game1" name="boysAwayPlayer3Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer3Game2" name="boysAwayPlayer3Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer3Game3" name="boysAwayPlayer3Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer3Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown4"><select class="playerDropdown" id="boysAwayPlayer4"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer4Game1" name="boysAwayPlayer4Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer4Game2" name="boysAwayPlayer4Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer4Game3" name="boysAwayPlayer4Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer4Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown5"><select class="playerDropdown" id="boysAwayPlayer5"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer5Game1" name="boysAwayPlayer5Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer5Game2" name="boysAwayPlayer5Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer5Game3" name="boysAwayPlayer5Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer5Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown6"><select class="playerDropdown" id="boysAwayPlayer6"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer6Game1" name="boysAwayPlayer6Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer6Game2" name="boysAwayPlayer6Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer6Game3" name="boysAwayPlayer6Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer6Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown7"><select class="playerDropdown" id="boysAwayPlayer7"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer7Game1" name="boysAwayPlayer7Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer7Game2" name="boysAwayPlayer7Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer7Game3" name="boysAwayPlayer7Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer7Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown8"><select class="playerDropdown" id="boysAwayPlayer8"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer8Game1" name="boysAwayPlayer8Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer8Game2" name="boysAwayPlayer8Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer8Game3" name="boysAwayPlayer8Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer8Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown9"><select class="playerDropdown" id="boysAwayPlayer9"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer9Game1" name="boysAwayPlayer9Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer9Game2" name="boysAwayPlayer9Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer9Game3" name="boysAwayPlayer9Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer9Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown10"><select class="playerDropdown" id="boysAwayPlayer10"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer10Game1" name="boysAwayPlayer10Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer10Game2" name="boysAwayPlayer10Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer10Game3" name="boysAwayPlayer10Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer10Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown11"><select class="playerDropdown" id="boysAwayPlayer11"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer11Game1" name="boysAwayPlayer11Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer11Game2" name="boysAwayPlayer11Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer11Game3" name="boysAwayPlayer11Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer11Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysAwayPlayerDropdown12"><select class="playerDropdown" id="boysAwayPlayer12"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer12Game1" name="boysAwayPlayer12Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer12Game2" name="boysAwayPlayer12Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysAwayPlayer12Game3" name="boysAwayPlayer12Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysAwayPlayer12Total">0</td>
+              </tr>
+              <tr class="totals-row"><td class="header-cell">Totals:</td><td class="header-cell" id="boysAwayGame1Totals">0</td><td class="header-cell" id="boysAwayGame2Totals">0</td><td class="header-cell" id="boysAwayGame3Totals">0</td><td class="header-cell" id="boysAwayGameTotalTotals">0</td></tr>
+              <tr class="points-row"><td class="header-cell">Point Totals:</td><td class="header-cell" id="boysawayGame1PointTotals">0</td><td class="header-cell" id="boysawayGame2PointTotals">0</td><td class="header-cell" id="boysawayGame3PointTotals">0</td><td class="header-cell" id="boysawayGamePointTotalTotals">0</td></tr>
+              <tr class="result-row"><td class="spacer-cell"></td><td class="header-cell">Pts Won:</td><td class="header-cell" id="boysAwayPointsWon">0</td><td class="header-cell">Pts Lost:</td><td class="header-cell" id="boysAwayPointsLost">0</td></tr>
+            </table>
+          </div>
+          <div class="team-block team-home">
+            <div class="team-label"><span class="team-side">Home</span><span class="team-name" id="boysHomeTeamLabel"></span></div>
+            <table class="bowling-scores boys-team">
+              <tr class="col-head-row"><td class="header-cell">Player</td><td class="header-cell">Game 1</td><td class="header-cell">Game 2</td><td class="header-cell">Game 3</td><td class="header-cell">Total</td></tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown1"><select class="playerDropdown" id="boysHomePlayer1"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer1Game1" name="boysHomePlayer1Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer1Game2" name="boysHomePlayer1Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer1Game3" name="boysHomePlayer1Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer1Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown2"><select class="playerDropdown" id="boysHomePlayer2"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer2Game1" name="boysHomePlayer2Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer2Game2" name="boysHomePlayer2Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer2Game3" name="boysHomePlayer2Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer2Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown3"><select class="playerDropdown" id="boysHomePlayer3"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer3Game1" name="boysHomePlayer3Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer3Game2" name="boysHomePlayer3Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer3Game3" name="boysHomePlayer3Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer3Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown4"><select class="playerDropdown" id="boysHomePlayer4"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer4Game1" name="boysHomePlayer4Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer4Game2" name="boysHomePlayer4Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer4Game3" name="boysHomePlayer4Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer4Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown5"><select class="playerDropdown" id="boysHomePlayer5"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer5Game1" name="boysHomePlayer5Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer5Game2" name="boysHomePlayer5Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer5Game3" name="boysHomePlayer5Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer5Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown6"><select class="playerDropdown" id="boysHomePlayer6"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer6Game1" name="boysHomePlayer6Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer6Game2" name="boysHomePlayer6Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer6Game3" name="boysHomePlayer6Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer6Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown7"><select class="playerDropdown" id="boysHomePlayer7"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer7Game1" name="boysHomePlayer7Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer7Game2" name="boysHomePlayer7Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer7Game3" name="boysHomePlayer7Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer7Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown8"><select class="playerDropdown" id="boysHomePlayer8"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer8Game1" name="boysHomePlayer8Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer8Game2" name="boysHomePlayer8Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer8Game3" name="boysHomePlayer8Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer8Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown9"><select class="playerDropdown" id="boysHomePlayer9"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer9Game1" name="boysHomePlayer9Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer9Game2" name="boysHomePlayer9Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer9Game3" name="boysHomePlayer9Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer9Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown10"><select class="playerDropdown" id="boysHomePlayer10"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer10Game1" name="boysHomePlayer10Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer10Game2" name="boysHomePlayer10Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer10Game3" name="boysHomePlayer10Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer10Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown11"><select class="playerDropdown" id="boysHomePlayer11"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer11Game1" name="boysHomePlayer11Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer11Game2" name="boysHomePlayer11Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer11Game3" name="boysHomePlayer11Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer11Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="boysHomePlayerDropdown12"><select class="playerDropdown" id="boysHomePlayer12"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer12Game1" name="boysHomePlayer12Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer12Game2" name="boysHomePlayer12Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="boysHomePlayer12Game3" name="boysHomePlayer12Game3" placeholder="0"></td>
+                <td class="header-cell" id="boysHomePlayer12Total">0</td>
+              </tr>
+              <tr class="totals-row"><td class="header-cell">Totals:</td><td class="header-cell" id="boysHomeGame1Totals">0</td><td class="header-cell" id="boysHomeGame2Totals">0</td><td class="header-cell" id="boysHomeGame3Totals">0</td><td class="header-cell" id="boysHomeGameTotalTotals">0</td></tr>
+              <tr class="points-row"><td class="header-cell">Point Totals:</td><td class="header-cell" id="boysHomeGame1PointTotals">0</td><td class="header-cell" id="boysHomeGame2PointTotals">0</td><td class="header-cell" id="boysHomeGame3PointTotals">0</td><td class="header-cell" id="boysHomeGamePointTotalTotals">0</td></tr>
+              <tr class="result-row"><td class="spacer-cell"></td><td class="header-cell">Pts Won:</td><td class="header-cell" id="boysHomePointsWon">0</td><td class="header-cell">Pts Lost:</td><td class="header-cell" id="boysHomePointsLost">0</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="match-card girls-card">
+        <h2>Girls Match</h2>
+        <div class="match-info">
+          <div class="info-label">Location:</div>
+          <div class="info-field"><span id="girlsLocation" class="info-text">Location</span></div>
+          <div class="info-label">Date:</div>
+          <div class="info-field"><span id="girlsDate" class="info-text">mm/dd/yyyy</span></div>
+          <div class="info-label">Away Team:</div>
+          <div class="info-field"><span id="girlsAwayTeam" class="info-text">Away Team</span></div>
+          <div class="info-label">Home Team:</div>
+          <div class="info-field"><span id="girlsHomeTeam" class="info-text">Home Team</span></div>
+        </div>
+        <div class="teams">
+          <div class="team-block team-away">
+            <div class="team-label"><span class="team-side">Away</span><span class="team-name" id="girlsAwayTeamLabel"></span></div>
+            <table class="bowling-scores girls-team">
+              <tr class="col-head-row"><td class="header-cell-girls">Player</td><td class="header-cell-girls">Game 1</td><td class="header-cell-girls">Game 2</td><td class="header-cell-girls">Game 3</td><td class="header-cell-girls">Total</td></tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown1"><select class="playerDropdown" id="girlsAwayPlayer1"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer1Game1" name="girlsAwayPlayer1Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer1Game2" name="girlsAwayPlayer1Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer1Game3" name="girlsAwayPlayer1Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer1Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown2"><select class="playerDropdown" id="girlsAwayPlayer2"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer2Game1" name="girlsAwayPlayer2Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer2Game2" name="girlsAwayPlayer2Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer2Game3" name="girlsAwayPlayer2Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer2Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown3"><select class="playerDropdown" id="girlsAwayPlayer3"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer3Game1" name="girlsAwayPlayer3Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer3Game2" name="girlsAwayPlayer3Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer3Game3" name="girlsAwayPlayer3Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer3Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown4"><select class="playerDropdown" id="girlsAwayPlayer4"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer4Game1" name="girlsAwayPlayer4Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer4Game2" name="girlsAwayPlayer4Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer4Game3" name="girlsAwayPlayer4Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer4Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown5"><select class="playerDropdown" id="girlsAwayPlayer5"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer5Game1" name="girlsAwayPlayer5Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer5Game2" name="girlsAwayPlayer5Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer5Game3" name="girlsAwayPlayer5Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer5Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown6"><select class="playerDropdown" id="girlsAwayPlayer6"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer6Game1" name="girlsAwayPlayer6Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer6Game2" name="girlsAwayPlayer6Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer6Game3" name="girlsAwayPlayer6Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer6Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown7"><select class="playerDropdown" id="girlsAwayPlayer7"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer7Game1" name="girlsAwayPlayer7Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer7Game2" name="girlsAwayPlayer7Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer7Game3" name="girlsAwayPlayer7Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer7Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown8"><select class="playerDropdown" id="girlsAwayPlayer8"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer8Game1" name="girlsAwayPlayer8Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer8Game2" name="girlsAwayPlayer8Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer8Game3" name="girlsAwayPlayer8Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer8Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown9"><select class="playerDropdown" id="girlsAwayPlayer9"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer9Game1" name="girlsAwayPlayer9Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer9Game2" name="girlsAwayPlayer9Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer9Game3" name="girlsAwayPlayer9Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer9Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown10"><select class="playerDropdown" id="girlsAwayPlayer10"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer10Game1" name="girlsAwayPlayer10Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer10Game2" name="girlsAwayPlayer10Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer10Game3" name="girlsAwayPlayer10Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer10Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown11"><select class="playerDropdown" id="girlsAwayPlayer11"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer11Game1" name="girlsAwayPlayer11Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer11Game2" name="girlsAwayPlayer11Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer11Game3" name="girlsAwayPlayer11Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer11Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsAwayPlayerDropdown12"><select class="playerDropdown" id="girlsAwayPlayer12"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer12Game1" name="girlsAwayPlayer12Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer12Game2" name="girlsAwayPlayer12Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsAwayPlayer12Game3" name="girlsAwayPlayer12Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsAwayPlayer12Total">0</td>
+              </tr>
+              <tr class="totals-row"><td class="header-cell-girls">Totals:</td><td class="header-cell-girls" id="girlsAwayGame1Totals">0</td><td class="header-cell-girls" id="girlsAwayGame2Totals">0</td><td class="header-cell-girls" id="girlsAwayGame3Totals">0</td><td class="header-cell-girls" id="girlsAwayGameTotalTotals">0</td></tr>
+              <tr class="points-row"><td class="header-cell-girls">Point Totals:</td><td class="header-cell-girls" id="girlsawayGame1PointTotals">0</td><td class="header-cell-girls" id="girlsawayGame2PointTotals">0</td><td class="header-cell-girls" id="girlsawayGame3PointTotals">0</td><td class="header-cell-girls" id="girlsawayGamePointTotalTotals">0</td></tr>
+              <tr class="result-row"><td class="spacer-cell"></td><td class="header-cell-girls">Pts Won:</td><td class="header-cell-girls" id="girlsAwayPointsWon">0</td><td class="header-cell-girls">Pts Lost:</td><td class="header-cell-girls" id="girlsAwayPointsLost">0</td></tr>
+            </table>
+          </div>
+          <div class="team-block team-home">
+            <div class="team-label"><span class="team-side">Home</span><span class="team-name" id="girlsHomeTeamLabel"></span></div>
+            <table class="bowling-scores girls-team">
+              <tr class="col-head-row"><td class="header-cell-girls">Player</td><td class="header-cell-girls">Game 1</td><td class="header-cell-girls">Game 2</td><td class="header-cell-girls">Game 3</td><td class="header-cell-girls">Total</td></tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown1"><select class="playerDropdown" id="girlsHomePlayer1"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer1Game1" name="girlsHomePlayer1Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer1Game2" name="girlsHomePlayer1Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer1Game3" name="girlsHomePlayer1Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer1Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown2"><select class="playerDropdown" id="girlsHomePlayer2"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer2Game1" name="girlsHomePlayer2Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer2Game2" name="girlsHomePlayer2Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer2Game3" name="girlsHomePlayer2Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer2Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown3"><select class="playerDropdown" id="girlsHomePlayer3"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer3Game1" name="girlsHomePlayer3Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer3Game2" name="girlsHomePlayer3Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer3Game3" name="girlsHomePlayer3Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer3Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown4"><select class="playerDropdown" id="girlsHomePlayer4"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer4Game1" name="girlsHomePlayer4Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer4Game2" name="girlsHomePlayer4Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer4Game3" name="girlsHomePlayer4Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer4Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown5"><select class="playerDropdown" id="girlsHomePlayer5"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer5Game1" name="girlsHomePlayer5Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer5Game2" name="girlsHomePlayer5Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer5Game3" name="girlsHomePlayer5Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer5Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown6"><select class="playerDropdown" id="girlsHomePlayer6"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer6Game1" name="girlsHomePlayer6Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer6Game2" name="girlsHomePlayer6Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer6Game3" name="girlsHomePlayer6Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer6Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown7"><select class="playerDropdown" id="girlsHomePlayer7"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer7Game1" name="girlsHomePlayer7Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer7Game2" name="girlsHomePlayer7Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer7Game3" name="girlsHomePlayer7Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer7Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown8"><select class="playerDropdown" id="girlsHomePlayer8"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer8Game1" name="girlsHomePlayer8Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer8Game2" name="girlsHomePlayer8Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer8Game3" name="girlsHomePlayer8Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer8Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown9"><select class="playerDropdown" id="girlsHomePlayer9"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer9Game1" name="girlsHomePlayer9Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer9Game2" name="girlsHomePlayer9Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer9Game3" name="girlsHomePlayer9Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer9Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown10"><select class="playerDropdown" id="girlsHomePlayer10"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer10Game1" name="girlsHomePlayer10Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer10Game2" name="girlsHomePlayer10Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer10Game3" name="girlsHomePlayer10Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer10Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown11"><select class="playerDropdown" id="girlsHomePlayer11"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer11Game1" name="girlsHomePlayer11Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer11Game2" name="girlsHomePlayer11Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer11Game3" name="girlsHomePlayer11Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer11Total">0</td>
+              </tr>
+              <tr>
+                <td class="data-cell" id="girlsHomePlayerDropdown12"><select class="playerDropdown" id="girlsHomePlayer12"><option value="" selected></option></select></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer12Game1" name="girlsHomePlayer12Game1" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer12Game2" name="girlsHomePlayer12Game2" placeholder="0"></td>
+                <td class="data-cell"><input type="number" inputmode="numeric" class="scoreInput" id="girlsHomePlayer12Game3" name="girlsHomePlayer12Game3" placeholder="0"></td>
+                <td class="header-cell-girls" id="girlsHomePlayer12Total">0</td>
+              </tr>
+              <tr class="totals-row"><td class="header-cell-girls">Totals:</td><td class="header-cell-girls" id="girlsHomeGame1Totals">0</td><td class="header-cell-girls" id="girlsHomeGame2Totals">0</td><td class="header-cell-girls" id="girlsHomeGame3Totals">0</td><td class="header-cell-girls" id="girlsHomeGameTotalTotals">0</td></tr>
+              <tr class="points-row"><td class="header-cell-girls">Point Totals:</td><td class="header-cell-girls" id="girlsHomeGame1PointTotals">0</td><td class="header-cell-girls" id="girlsHomeGame2PointTotals">0</td><td class="header-cell-girls" id="girlsHomeGame3PointTotals">0</td><td class="header-cell-girls" id="girlsHomeGamePointTotalTotals">0</td></tr>
+              <tr class="result-row"><td class="spacer-cell"></td><td class="header-cell-girls">Pts Won:</td><td class="header-cell-girls" id="girlsHomePointsWon">0</td><td class="header-cell-girls">Pts Lost:</td><td class="header-cell-girls" id="girlsHomePointsLost">0</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
